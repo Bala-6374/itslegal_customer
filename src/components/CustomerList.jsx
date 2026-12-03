@@ -30,21 +30,35 @@ function CustomerList({ masterDetails, delegateDetails , refreshCustomer= {} }) 
     delegate_national_id: "",
   });
 
+  const [showPaymentConfirm, setShowPaymentConfirm] = useState(false);
 
-const paynow = (e) => {
+const openPaymentConfirm = (e) => {
     e.preventDefault();
 
     if (!formRef.current) return;
+
+    setShowPaymentConfirm(true);
+};
+
+const submitPayment = (target = "_blank") => {
+    if (!formRef.current) return false;
 
     const form = formRef.current;
 
     form.method = "POST";
     form.action = PAYURL;
-    form.target = "_blank";
+    form.target = target;
 
     console.log("Submitting to:", form.action);
 
     form.submit();
+    setShowPaymentConfirm(false);
+    return true;
+};
+
+const paynow = (e) => {
+    e.preventDefault();
+    submitPayment();
 };
 
 
@@ -149,7 +163,7 @@ const paynow = (e) => {
 //   }
 // };
 
-const saveDelegate = async () => {
+const saveDelegate = async (proceedToPayment = false) => {
 
   // Trim values
   const passportNo = encryptPassport(delegateForm.delegate_passport_no?.trim());
@@ -183,6 +197,17 @@ const saveDelegate = async () => {
     return;
   }
 
+  let paymentWindow;
+  let paymentTarget;
+  if (proceedToPayment) {
+    paymentTarget = `payment_${Date.now()}`;
+    paymentWindow = window.open("", paymentTarget);
+    if (!paymentWindow) {
+      alert("Please allow pop-ups to continue to payment.");
+      return;
+    }
+  }
+
   try {
 
     const response = await axios.post(
@@ -198,14 +223,24 @@ const saveDelegate = async () => {
     );
 
     if (response.data.status === 1) {
-      alert("Delegate details saved successfully.");
+      if (!proceedToPayment) {
+        alert("Delegate details saved successfully.");
+      }
       handleClose();
       await refreshCustomer();
+      if (proceedToPayment) {
+        if (!submitPayment(paymentTarget)) {
+          paymentWindow.close();
+          alert("Unable to open the payment form.");
+        }
+      }
     } else {
+      paymentWindow?.close();
       alert(response.data.msg);
     }
 
   } catch (error) {
+    paymentWindow?.close();
     console.error(error);
     alert("Something went wrong.");
   }
@@ -219,6 +254,48 @@ const saveDelegate = async () => {
         request_id={request_id}
         CustomerName={CustomerName}
       />
+    <Modal
+        show={showPaymentConfirm}
+        onHide={() => setShowPaymentConfirm(false)}
+        centered
+        className="lang_form_model"
+        backdrop="static"
+        keyboard={false}
+      >
+        <Modal.Body>
+          <p>
+            Please update the delegate details before completing the payment. Once
+            payment is completed, delegate details cannot be modified.
+          </p>
+          <p lang="si" className="mt-2">
+            කරුණාකර ගෙවීම සම්පූර්ණ කිරීමට පෙර නියෝජිතයාගේ විස්තර යාවත්කාලීන කරන්න.
+            ගෙවීම සම්පූර්ණ කිරීමෙන් පසු නියෝජිතයාගේ විස්තර වෙනස් කළ නොහැක.
+          </p>
+          <p lang="ta" className="mt-2">
+            கட்டணத்தை நிறைவு செய்வதற்கு முன் பிரதிநிதியின் விவரங்களை புதுப்பிக்கவும்.
+            கட்டணம் செலுத்தப்பட்ட பிறகு பிரதிநிதி விவரங்களை மாற்ற முடியாது.
+          </p>
+        </Modal.Body>
+        <Modal.Footer>
+          <button
+            type="button"
+            className="btn loging_btn"
+            onClick={() => {
+              setShowPaymentConfirm(false);
+              handleShow();
+            }}
+          >
+            Change delegate
+          </button>
+          <button
+            type="button"
+            className="btn loging_btn"
+            onClick={paynow}
+          >
+            Continue to pay
+          </button>
+        </Modal.Footer>
+      </Modal>
 
       <div className="form-group row">
         <div className="col-sm-12">
@@ -279,7 +356,11 @@ const saveDelegate = async () => {
                           {(masterDetails.request_status==5)?<Nav.Link
                             href="#"
                             onClick={(e) => {
-                              paynow(e);
+                              if (delegateDetails?.is_delegate == 1) {
+                                openPaymentConfirm(e);
+                              } else {
+                                paynow(e);
+                              }
                             }}
                             className="text-decoration-underline"
                             style={{ color: "var(--bs-primary)" }}
@@ -369,7 +450,7 @@ const saveDelegate = async () => {
 >
     <Modal.Header closeButton>
         <Modal.Title className="model_title">
-            <h6 className="p-0 m-0">Form</h6>
+            <h6 className="p-0 m-0">Delegate Details</h6>
         </Modal.Title>
     </Modal.Header>
 
@@ -421,12 +502,24 @@ const saveDelegate = async () => {
 
             <div className="col-sm-12 text-end">
                 <button
+                    type="button"
                     className="btn loging_btn"
-                    
-                onClick={saveDelegate} >
-                    Save
+                    onClick={() => saveDelegate(true)}
+                >
+                    Update proceed to pay
+                </button>&nbsp;
+
+
+                 <button
+                    type="button"
+                    className="btn loging_btn"
+                    onClick={handleClose}
+                >
+                    Cancel
                 </button>
+
             </div>
+
 
         </div>
     </Modal.Body>

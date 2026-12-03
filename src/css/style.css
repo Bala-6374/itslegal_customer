@@ -334,3 +334,15 @@ th {
   color: var(--primary-color);
   font-weight: 700;
 }
+
+
+@media (min-width: 576px) {
+    .lang_form_model .modal-dialog {
+        max-width: 50rem !important;
+    }
+}
+.lang_form_model .modal-dialog p
+{
+  font-size: 14px;
+  line-height: 2;
+}

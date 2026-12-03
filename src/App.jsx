@@ -15,7 +15,7 @@ import Mydetails from "./components/Mydetails";
 function App() {
   return (
     <>
-     {/* <BrowserRouter basename="/forms/ITSLLegal/customer/"> */}
+     {/* <BrowserRouter basename="/vfseu_mioot/forms/ITSLLegal/customer/"> */}
      <BrowserRouter>
       <main className="flex-shrink-0">
           <Routes>
