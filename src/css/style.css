@@ -1,0 +1,336 @@
+:root {
+  --primary-color: #e86020;
+  --body-color: #f8f9fa;
+  --gray: #b7aaaa54;
+  --white: #fff;
+  --black: #000;
+  --red: red;
+  --font-family1: "Inter", sans-serif;
+}
+@media (min-width: 1200px) {
+  .container {
+    max-width: 930px;
+    padding-left: 0 !important;
+    padding-right: 0% !important;
+  }
+}
+body {
+  height: 100%;
+  background-color: #fff !important;
+}
+.d-flex.flex-column.h-100 {
+  min-height: 100vh;
+}
+a {
+  text-decoration: none;
+}
+a {
+  color: #0d6efd;
+  text-decoration: none !important;
+  font-size: 14px;
+  font-weight: 400;
+}
+p {
+  padding: 0;
+  margin: 0;
+  line-height: 1.563rem;
+}
+.site_logo {
+  width: 70%;
+}
+/* Login Page Start */
+.bg-header {
+  padding: 0.8rem 0;
+}
+.form_title {
+  padding: 0;
+  font-size: 1rem;
+}
+.form-label {
+  font-size: 13px;
+}
+.login_form_card {
+  padding: 1.5rem;
+  border: 0.063rem solid #dfe5eb;
+  box-shadow: rgba(100, 100, 111, 0.2) 0 0.5rem 1.875rem 0;
+  border-radius: 0.5rem;
+}
+main {
+  padding: 6rem 0 2rem 0;
+  background: #fff !important;
+}
+.form-control {
+  /* padding: .295rem .75rem !important; */
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+}
+.loging_btn,
+.loging_btn:hover,
+.loging_btn:active {
+  background: var(--primary-color) !important;
+  color: var(--white) !important;
+  font-size: 0.875rem !important;
+  border: none;
+}
+.para-title {
+  font-size: 14px;
+  color: var(--black);
+}
+.footer_para {
+  font-size: 14px;
+}
+.time-danger {
+  color: red;
+  font-weight: 500;
+  font-size: 14px;
+}
+.custom-checkbox-lg .form-check-input {
+  width: 1.5em;
+  height: 1.5em;
+  border: 2px solid #3333339d !important; /* Darker border */
+  background-color: #fff;
+  box-shadow: none !important;
+}
+.custom-checkbox-lg .form-check-input:checked {
+  background-color: #e86020 !important; /* Dark inner dot */
+  border-color: #e86020 !important;
+  box-shadow: none !important;
+}
+
+/* Login Page End */
+
+.form_box {
+  padding: 1rem;
+  border: 0.063rem solid #ccc;
+  box-shadow: rgba(100, 100, 111, 0.2) 0 0.5rem 1.875rem 0;
+  border-radius: 0.5rem;
+  /* background: #e9ecef9c; */
+}
+.success_logo {
+  width: 3rem;
+  margin-bottom: 1rem;
+}
+.appointments_list {
+  padding: 0.8rem;
+  border: 0.063rem solid #ccc;
+  border-radius: 0.5rem;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.alert_card {
+  padding: 1rem;
+  border: 0.063rem solid #ccc;
+  box-shadow: rgba(100, 100, 111, 0.2) 0 0.5rem 1.875rem 0;
+  border-radius: 0.5rem;
+  background: #e9ecef9c;
+  font-size: 13px;
+}
+.success_card {
+  background: #fff;
+  padding: 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 0.3rem;
+}
+.react-datepicker-wrapper {
+  width: 100%;
+}
+
+/* .scrollable-tabs-wrapper {
+overflow-x: auto;
+-webkit-overflow-scrolling: touch;
+}
+
+.scrollable-tabs-wrapper .nav-tabs {
+flex-wrap: nowrap;
+white-space: nowrap;
+}
+
+.scrollable-tabs-wrapper .nav-item {
+flex: 0 0 auto;
+} */
+
+.accordion-button:focus {
+  box-shadow: none;
+}
+
+/* Accordion Start */
+.accordion-item {
+  margin-bottom: 1rem;
+  font-weight: 400;
+}
+
+.accordion-button.collapsed {
+  border: 0.063rem solid rgba(0, 0, 0, 0.125) !important;
+  font-weight: 400;
+}
+
+.accordion-button:not(.collapsed) {
+  color: var(--primary-color);
+  border-radius: 0;
+  border-right: 0.313rem solid #e8602030;
+  font-weight: 400;
+}
+.dropdown-item:focus,
+.dropdown-item:hover {
+  color: var(--black);
+  background-color: transparent;
+}
+
+.scrollable-tabs-wrapper {
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  padding: 10px 20px;
+}
+.nav-tabs {
+  flex-wrap: nowrap !important;
+}
+.nav-tabs .nav-item {
+  white-space: nowrap;
+}
+@media (min-width: 576px) {
+  .support_model .modal-dialog {
+    margin: 5rem auto !important;
+    max-width: 60rem !important;
+  }
+}
+
+
+
+.new_table_design table th,
+.new_table_design table td {
+  padding: 0.625em;
+  text-align: left;
+}
+td,
+th {
+  font-size: 12px;
+  border: 1px solid #ccc;
+}
+.mobile_newtable {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 1rem;
+}
+@media screen and (max-width: 600px) {
+  .mobile_newtable {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    gap: 1rem;
+  }
+  .new_table_overflow-vertical {
+    height: 35vh;
+    overflow-y: scroll;
+    overflow-x: hidden;
+  }
+  .new_table_design table {
+    border: 0;
+  }
+  .new_table_design table thead {
+    border: none;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+  }
+  .new_table_design table tr {
+    border-bottom: 3px solid #ddd;
+    display: block;
+    margin-bottom: 0.625em;
+  }
+  .new_table_design table td {
+    border-bottom: 1px solid #ddd;
+    display: block;
+    font-size: 0.8em;
+    text-align: right;
+  }
+  .new_table_design table td::before {
+    content: attr(data-label);
+    float: left;
+    font-size: 0.8em;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+  .new_table_design table td:last-child {
+    border-bottom: 0;
+  }
+  .new_table_design table td:first-child {
+    color: var(--black);
+    background: #e9ecef;
+  }
+  .new_table_design table td {
+    display: grid;
+    text-align: left;
+    line-height: 1.7;
+  }
+}
+/* width */
+::-webkit-scrollbar {
+  width: 0.313rem;
+  height: 0.313rem;
+  visibility: hidden;
+}
+/* Track */
+::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 0.313rem #222;
+  border-radius: 0.625rem;
+}
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #e86020b0;
+  border-radius: 0.625rem;
+}
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #e86020b0;
+}
+
+
+.legal_doc{
+  display:flex;
+  justify-content: end;
+  align-items: center;
+  cursor: pointer;
+  color: var(--primary-color);
+}
+.notes_content
+{
+    display: flex;
+    align-items: center;
+    text-align: center;
+    justify-content: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.font_icon
+{
+  color: var(--primary-color);
+  cursor: pointer;
+}
+.cursor_pointer
+{
+  cursor: pointer;
+  font-weight: 700;
+}
+.legalization_footer
+{
+  margin-top: 2rem;
+}
+@media (min-width: 576px) {
+.legalization_form_model .modal-dialog {
+    max-width: 40rem !important;
+    margin: 5rem auto !important;
+  }
+}
+
+
+.notes_content .cont_para
+{
+  color: var(--primary-color);
+  font-weight: 700;
+}
